@@ -19,7 +19,7 @@ public class AudioManager : MonoBehaviour
     [Header("Save Files")]
 
     [Tooltip("File Name for this file")]
-    public string filename { get; private set; }
+    public string audioSettingsFile { get; private set; }
 
     [Tooltip("Data container of the settings")]
     public AudioSettings audioSettings;
@@ -28,7 +28,7 @@ public class AudioManager : MonoBehaviour
     void Start()
     {
         //Set file paths
-        filename = Application.persistentDataPath + "/" + "AudioSettings.json";
+        audioSettingsFile = Application.persistentDataPath + "/" + "AudioSettings.json";
 
         LoadSliderValues(); //Load the slider values
     }
@@ -42,9 +42,9 @@ public class AudioManager : MonoBehaviour
 
     private void LoadSliderValues()
     {
-        if (File.Exists(filename))
+        if (File.Exists(audioSettingsFile))
         {
-            string readJson = File.ReadAllText(filename);
+            string readJson = File.ReadAllText(audioSettingsFile);
             audioSettings = JsonUtility.FromJson<AudioSettings>(readJson);
 
             float masterVolumeAmt = audioSettings.masterVolume;
@@ -90,7 +90,7 @@ public class AudioManager : MonoBehaviour
         //Create and save the file
         string json = JsonUtility.ToJson(audioSettings);
 
-        File.WriteAllText(filename, json);
+        File.WriteAllText(audioSettingsFile, json);
     }
 
     public void OnMasterVolumeChange(Slider masterVolumeSlider)
@@ -135,6 +135,37 @@ public class AudioManager : MonoBehaviour
         //Create and save the json file
         string json = JsonUtility.ToJson(savedSettings);
 
-        File.WriteAllText(filename, json);
+        File.WriteAllText(audioSettingsFile, json);
+    }
+
+
+    public void ResetAudioSettings()
+    {
+        if (File.Exists(audioSettingsFile))
+        {
+            string readJson = File.ReadAllText(audioSettingsFile);
+            audioSettings = JsonUtility.FromJson<AudioSettings>(readJson);
+
+            float masterVolumeAmt = audioSettings.masterVolume;
+            float musicVolumeAmt = audioSettings.musicVolume;
+            float sfxVolumeAmt = audioSettings.sfxVolume;
+
+            //Set the sliders and apply the valumes
+            audioMainSlider.value = masterVolumeAmt;
+            audioMusicSlider.value = musicVolumeAmt;
+            audioSFXSlider.value = sfxVolumeAmt;
+
+            if (masterVolumeAmt != 0) masterAudioMix.SetFloat("MasterVolume", Mathf.Log10(masterVolumeAmt) * 20);
+
+            else masterAudioMix.SetFloat("MasterVolume", -80f); //Default mute
+
+            if (musicVolumeAmt != 0) masterAudioMix.SetFloat("MusicVolume", Mathf.Log10(musicVolumeAmt) * 20);
+
+            else masterAudioMix.SetFloat("MusicVolume", -80f); //Default mute
+
+            if (sfxVolumeAmt != 0) masterAudioMix.SetFloat("SFXVolume", Mathf.Log10(sfxVolumeAmt) * 20);
+
+            else masterAudioMix.SetFloat("SFXVolume", -80f); //Default mute
+        }
     }
 }

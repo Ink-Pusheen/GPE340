@@ -55,6 +55,9 @@ public class PlayerController : Controller
     [Tooltip("Lives text to display")]
     [SerializeField] private TMP_Text livesText;
 
+    [Tooltip("Images of the Lives")]
+    public Image[] LivesImages;
+
     private void Awake()
     {
         pInput = GetComponent<PlayerInput>(); //Attempt to grab the component
@@ -352,7 +355,14 @@ public class PlayerController : Controller
         Lives--; //Decrement the lives
 
         //Update the life UI
-        livesText.text = $"Lives: {Lives}";
+        //livesText.text = $"Lives: {Lives}";
+
+        for (int life = 0; life < LivesImages.Length; life++)
+        {
+            if (life < Lives) LivesImages[life].color = Color.green;
+
+            else LivesImages[life].color = Color.red;
+        }
 
         //Check if the player has more lives
         if (Lives is not 0)
