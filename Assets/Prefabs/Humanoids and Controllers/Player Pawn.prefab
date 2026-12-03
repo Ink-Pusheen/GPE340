@@ -1500,7 +1500,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   currentHealth: 0
-  maxHealth: 1
+  maxHealth: 15
   OnTakeDamage:
     m_PersistentCalls:
       m_Calls: []

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class Health : MonoBehaviour
 {
@@ -72,5 +73,16 @@ public class Health : MonoBehaviour
     public void SetMaxHealth(float newMaxHealth)
     {
         maxHealth = newMaxHealth;
+    }
+
+    public void UpdateHealthBar(Image healthBar)
+    {
+        float fillAmount = currentHealth / maxHealth;
+
+        healthBar.fillAmount = fillAmount;
+
+        Color healthColor = Color.Lerp(Color.red, Color.green, fillAmount);
+
+        healthBar.color = healthColor;
     }
 }

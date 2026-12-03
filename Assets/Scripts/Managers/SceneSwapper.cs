@@ -156,6 +156,24 @@ public class SceneSwapper : MonoBehaviour
     }
 
     /// <summary>
+    /// Open a scene into the current one via string name, this conducts multiple scenes at once
+    /// </summary>
+    /// <param name="sceneName"> Name of the scene </param>
+    public void OpenSceneByName(string sceneName)
+    {
+        SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+    }
+
+    /// <summary>
+    /// Unloads the specified scene by string name
+    /// </summary>
+    /// <param name="sceneName"> Name of the scene being unloaded</param>
+    public void UnloadSceneByName(string sceneName)
+    {
+        SceneManager.UnloadSceneAsync(sceneName);
+    }
+
+    /// <summary>
     /// Simply, quit
     /// </summary>
     public void QuitGame()
