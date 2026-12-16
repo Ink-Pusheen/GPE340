@@ -326,5 +326,8 @@ public class SpawnManager : MonoBehaviour
 
             Game_Manager.instance.player = null; //Set this back to null
         }
+
+        // Reset the current wave
+        currentWave = 0;
     }
 }

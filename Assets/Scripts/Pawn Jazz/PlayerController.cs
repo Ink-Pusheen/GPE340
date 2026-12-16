@@ -310,6 +310,8 @@ public class PlayerController : Controller
 
         if (hp is not null) //Null check
         {
+            hp.OnHeal.AddListener(UpdateHealthBar);
+
             hp.OnDeath.AddListener(LoseLife);
             hp.OnTakeDamage.AddListener(UpdateHealthBar);
 
@@ -327,6 +329,8 @@ public class PlayerController : Controller
 
         if (hp is not null) //Null check
         {
+            hp.OnTakeDamage.RemoveAllListeners();
+            hp.OnHeal.RemoveAllListeners();
             hp.OnDeath.RemoveListener(LoseLife);
         }
     }

@@ -13,10 +13,15 @@ public class Health : MonoBehaviour
     [Tooltip("Max health of the pawn")]
     public float maxHealth;
 
+
+    [Tooltip("Is this marked for death?")]
+    public bool bMarkedDead;
+
     [Header("Events")]
 
     public UnityEvent OnTakeDamage;
     public UnityEvent OnDeath;
+    public UnityEvent OnHeal;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -33,10 +38,16 @@ public class Health : MonoBehaviour
 
         //Clamp the health
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+
+        // Invoke the on heal event
+        OnHeal.Invoke();
     }
 
     public void TakeDamage(float damageTaken)
     {
+        //Return if this has already been marked for death
+        if (bMarkedDead) return;
+
         //Remove the health
         currentHealth -= damageTaken;
 
@@ -52,6 +63,9 @@ public class Health : MonoBehaviour
     public void Death()
     {
         Debug.Log($"{gameObject.name} has died...");
+
+        //Indicate this is dead and can no longer take damage
+        bMarkedDead = true;
 
         //Run the on death Unity Event
         OnDeath.Invoke();
