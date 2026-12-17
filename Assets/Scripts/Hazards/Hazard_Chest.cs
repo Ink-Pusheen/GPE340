@@ -31,6 +31,10 @@ public class Hazard_Chest : MonoBehaviour
     public GameObject chestLid;
 
 
+    [Tooltip("Run Binary")]
+    public bool bRunBinaryDrop;
+
+
     [Header("Events")]
 
     [Tooltip("Event to trigger when the chest is opened")]
@@ -80,20 +84,6 @@ public class Hazard_Chest : MonoBehaviour
         // Create a random number between 0 and the total odds
         int randomValue = Random.Range(0, totalOdds);
 
-        // Find the object for the chest to drop
-        GameObject itemToDrop = DroppedLoot(randomValue);
-        Debug.Log(itemToDrop);
-        // Spawn the item in front of the chest
-        Instantiate(itemToDrop, spawnPos.transform.position, Quaternion.identity, spawnPos.transform);
-    }
-
-    /// <summary>
-    /// Find the item the chest will drop
-    /// </summary>
-    /// <param name="indexValue"> The created odds chance </param>
-    /// <returns></returns>
-    private GameObject DroppedLoot(int indexValue)
-    {
         // Get the accumulated odds density
         int[] AccumulatiedDensity = new int[odds.Length];
 
@@ -108,12 +98,34 @@ public class Hazard_Chest : MonoBehaviour
             AccumulatiedDensity[odd] = oddDensity;
         }
 
+        // Find the object for the chest to drop
+        GameObject itemToDrop = null;
+
+        if(!bRunBinaryDrop) itemToDrop = BasicDroppedLoot(AccumulatiedDensity, randomValue);
+
+        else if(bRunBinaryDrop) itemToDrop = BinaryDroppedLoot(AccumulatiedDensity, randomValue);
+
+        Debug.Log(itemToDrop); //Testing line
+
+        // Spawn the item in front of the chest
+        Instantiate(itemToDrop, spawnPos.transform.position, Quaternion.identity, spawnPos.transform);
+    }
+
+    /// <summary>
+    /// Find the item the chest will drop
+    /// </summary>
+    /// <param name="indexValue"> The created odds chance </param>
+    /// <returns></returns>
+    private GameObject BasicDroppedLoot(int[] AccumulatedDensity, int indexValue)
+    {
+        
+
         // Create a gameobject ref
         GameObject spawnedItem = null;
 
         for (int item = 0; item < loot.Length; item++)
         {
-            if (indexValue < AccumulatiedDensity[item])
+            if (indexValue < AccumulatedDensity[item])
             {
                 spawnedItem = loot[item];
 
@@ -124,6 +136,29 @@ public class Hazard_Chest : MonoBehaviour
         }
 
         return spawnedItem; // Return the assigned item
+    }
+
+
+    /// <summary>
+    /// Find and return the item utilizing a binary search
+    /// </summary>
+    /// <param name="oddArray"> Array of organized odds to compare </param>
+    /// <param name="randNumber"> Value of the randomized number before this was called </param>
+    /// <returns></returns>
+    private GameObject BinaryDroppedLoot(int[] oddArray, int randNumber)
+    {
+        // The index of the sought out item
+        int itemIndex = System.Array.BinarySearch(oddArray, randNumber);
+
+        // Ensure the index isn't less than 0, flip the bits if so
+        if (itemIndex < 0)
+        {
+            // Bitwise flip finds the one index higher [Signified by the hyphen]
+            itemIndex = ~itemIndex;
+        }
+
+        // Return the appropriate item
+        return loot[itemIndex];
     }
 
 

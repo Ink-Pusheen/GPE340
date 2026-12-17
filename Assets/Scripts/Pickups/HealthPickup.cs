@@ -19,6 +19,9 @@ public class HealthPickup : MonoBehaviour
             // Null check
             if (pawnHp is not null)
             {
+                //Return if the hp is already maxed
+                if (pawnHp.currentHealth >= pawnHp.maxHealth) return;
+
                 // Heal the allocated amount of health
                 pawnHp.Heal(healAmount);
 

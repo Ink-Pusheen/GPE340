@@ -233,7 +233,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hazard_Spikes
   bSpikesActive: 0
   bRunSpikeTimer: 0
-  spikeActivationTime: 2
+  spikeActivationTime: 0.45
   spikeLingerTime: 5
   lastTriggerStartTime: 0
   spikes: {fileID: 2132554964509120289}
