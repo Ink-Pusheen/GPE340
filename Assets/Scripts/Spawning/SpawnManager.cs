@@ -296,6 +296,10 @@ public class SpawnManager : MonoBehaviour
     /// </summary>
     public void SpawnCleanup()
     {
+        //Stop and reset the timer
+        bRunSpawner = false;
+        enemySpawnTimer = 0;
+
         //Loop through and clean up any remainders
         foreach (GameObject aiPawn in activeEnemyPawns)
         {

@@ -251,6 +251,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1621615949655155944}
+        m_TargetAssemblyTypeName: WA_AutoFire, Assembly-CSharp
+        m_MethodName: DisableFiring
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnPrimaryFireStart:
     m_PersistentCalls:
       m_Calls:
@@ -330,6 +342,18 @@ MonoBehaviour:
       - m_Target: {fileID: 4881114244126230203}
         m_TargetAssemblyTypeName: WA_SniperRifle, Assembly-CSharp
         m_MethodName: Shoot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: -7446223667237955292}
+        m_TargetAssemblyTypeName: A_PlayAudio, Assembly-CSharp
+        m_MethodName: PlaySound
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -550,6 +574,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5076948050035335263}
     m_Modifications:
+    - target: {fileID: 3943175875894089096, guid: 0074c0ad33cad2543a49bd0a79e3b9a0, type: 3}
+      propertyPath: m_UiScaleMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3943175875894089096, guid: 0074c0ad33cad2543a49bd0a79e3b9a0, type: 3}
+      propertyPath: m_ReferenceResolution.x
+      value: 1920
+      objectReference: {fileID: 0}
+    - target: {fileID: 3943175875894089096, guid: 0074c0ad33cad2543a49bd0a79e3b9a0, type: 3}
+      propertyPath: m_ReferenceResolution.y
+      value: 1080
+      objectReference: {fileID: 0}
     - target: {fileID: 5610659360106986397, guid: 0074c0ad33cad2543a49bd0a79e3b9a0, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -630,6 +666,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8314756416860256742, guid: 0074c0ad33cad2543a49bd0a79e3b9a0, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: bec14f42fa1b82044980e204a00d1299, type: 3}
     - target: {fileID: 8471600058359483724, guid: 0074c0ad33cad2543a49bd0a79e3b9a0, type: 3}
       propertyPath: m_Name
       value: WeaponUI

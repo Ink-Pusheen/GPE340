@@ -405,6 +405,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 6616637362677817004}
+        m_TargetAssemblyTypeName: WA_AutoFire, Assembly-CSharp
+        m_MethodName: DisableFiring
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnPrimaryFireStart:
     m_PersistentCalls:
       m_Calls:
@@ -779,6 +791,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3770737379222405661}
     m_Modifications:
+    - target: {fileID: 3943175875894089096, guid: 0074c0ad33cad2543a49bd0a79e3b9a0, type: 3}
+      propertyPath: m_UiScaleMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3943175875894089096, guid: 0074c0ad33cad2543a49bd0a79e3b9a0, type: 3}
+      propertyPath: m_ReferenceResolution.x
+      value: 1920
+      objectReference: {fileID: 0}
+    - target: {fileID: 3943175875894089096, guid: 0074c0ad33cad2543a49bd0a79e3b9a0, type: 3}
+      propertyPath: m_ReferenceResolution.y
+      value: 1080
+      objectReference: {fileID: 0}
     - target: {fileID: 5610659360106986397, guid: 0074c0ad33cad2543a49bd0a79e3b9a0, type: 3}
       propertyPath: m_Pivot.x
       value: 0

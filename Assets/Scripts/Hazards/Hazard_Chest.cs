@@ -40,11 +40,6 @@ public class Hazard_Chest : MonoBehaviour
     [Tooltip("Event to trigger when the chest is opened")]
     public UnityEvent onChestOpen;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
     // Update is called once per frame
     void Update()
@@ -153,7 +148,7 @@ public class Hazard_Chest : MonoBehaviour
         // Ensure the index isn't less than 0, flip the bits if so
         if (itemIndex < 0)
         {
-            // Bitwise flip finds the one index higher [Signified by the hyphen]
+            // Bitwise flip finds the one index higher [Signified by the tilde]
             itemIndex = ~itemIndex;
         }
 
@@ -168,6 +163,9 @@ public class Hazard_Chest : MonoBehaviour
         Pawn hitPawn = other.GetComponent<Pawn>();
 
         if (hitPawn == null) return;
+
+        //Ensure it is the player
+        if (hitPawn.identity != 0) return;
 
         // Ensure the chest isn't opened yet
         if (!bOpen)
